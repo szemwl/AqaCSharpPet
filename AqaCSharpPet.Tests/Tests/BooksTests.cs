@@ -1,6 +1,7 @@
 ﻿using AqaCSharpPet.Tests.Clients;
 using AqaCSharpPet.Tests.Helpers;
 using FluentAssertions;
+using System.Linq;
 
 namespace AqaCSharpPet.Tests.Tests;
 
@@ -26,5 +27,20 @@ public class BooksTests
         book.Should().NotBeNull();
         book!.Id.Should().Be(bookId);
         book.Title.Should().NotBeNullOrWhiteSpace();
+    }
+
+    [Test]
+    public async Task GetAllBooks_ShouldReturnNonEmptyBooksList()
+    {
+        var books = await _booksClient.GetAllBooksAsync();
+
+        books.Should().NotBeNull();
+        books.Should().NotBeEmpty();
+
+        var firstBook = books.First();
+
+        firstBook.Id.Should().BeGreaterThan(0);
+        firstBook.Title.Should().NotBeNull();
+        firstBook.Publisher.Should().NotBeNull();
     }
 }
